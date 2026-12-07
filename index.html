@@ -1,0 +1,104 @@
+<!doctype html>
+<!-- LLM API 价格周报 · 落地页 v0(单文件,无 JS,无构建工具)
+     订阅表单用 Buttondown 嵌入式表单。上线前人工做两件事:
+     1. 把 form 的 action="__BUTTONDOWN_FORM_URL__" 换成 Buttondown 后台给你的嵌入地址(步骤见 README.md);
+     2. 替换后自己提交一次,确认后台能看到订阅、且早鸟勾选写入 metadata(字段名以后台 embed 代码为准)。
+     在替换占位符之前,表单不会真正工作。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM API 价格周报 — 每周一封,看清国产大模型 API 价格</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: #faf9f6; color: #1c242a;
+    font: 16px/1.7 system-ui, -apple-system, "Segoe UI", Roboto,
+          "PingFang SC", "Microsoft YaHei", sans-serif;
+    max-width: 640px; margin: 0 auto; padding: 48px 20px 40px;
+  }
+  h1 { font-size: 1.5rem; line-height: 1.4; }
+  .tagline { color: #7a848c; margin-top: 8px; }
+  .points { list-style: none; padding: 0; margin: 32px 0; }
+  .points li { padding: 14px 0; border-bottom: 1px solid #e7e2d6; }
+  .points b { display: block; margin-bottom: 4px; }
+  .points span { color: #7a848c; font-size: .95rem; }
+  form { background: #fff; border: 1px solid #e7e2d6; border-radius: 14px; padding: 24px; }
+  input[type="email"] {
+    width: 100%; padding: 12px 14px; border-radius: 8px;
+    border: 1px solid #d9d2c4; background: #fff; color: #1c242a; font-size: 1rem;
+  }
+  button {
+    width: 100%; margin-top: 10px; padding: 12px; border: 0; border-radius: 8px;
+    background: #3b82f6; color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer;
+  }
+  button:hover { background: #2f6fe0; }
+  .earlybird {
+    display: flex; gap: 10px; align-items: flex-start;
+    margin-top: 14px; color: #7a848c; font-size: .9rem; line-height: 1.5;
+  }
+  .earlybird input { margin-top: 4px; }
+  footer { margin-top: 36px; color: #7a848c; font-size: .85rem; }
+  footer a { color: #2f6fe0; }
+  .coverage { color: #7a848c; font-size: .9rem; margin: -16px 0 32px; }
+  @media (min-width: 480px) { h1 { font-size: 1.8rem; } }
+</style>
+</head>
+<body>
+  <h1>LLM API 价格周报</h1>
+
+  <!-- 文案两版切换(data-variant):浏览器设计面板里切换 a/b,选定后删掉另一版 -->
+  <div data-variant="a" data-variant-key="copy">
+    <p class="tagline">把国产大模型 API 的价格变化变成每周一封 5 分钟读完的邮件——帮你把账单砍下来。</p>
+    <ul class="points">
+      <li>
+        <b>先算账:同一个提示词,缓存命中 0.02 元,未命中 1 元,差 50 倍</b>
+        <span>我们 2026-11 实采 DeepSeek 官方定价:缓存命中的输入 0.02 元/百万 tokens,未命中 1 元。缓存命中率决定账单——写好提示词,比换模型省钱得多。</span>
+      </li>
+      <li>
+        <b>别人给你榜单,我们给你闹钟</b>
+        <span>定价页只给"看"。价格变动、上下文砍量、新模型发布、模型下架——四类信号,每周有人替你盯着。</span>
+      </li>
+      <li>
+        <b>跌到你的价,邮件叫你</b>
+        <span>设个阈值(比如某模型输入价 &lt; 1 元),触发即通知。付费版核心功能,不用每周自己盯。</span>
+      </li>
+    </ul>
+  </div>
+  <div data-variant="b" data-variant-key="copy" hidden>
+    <p class="tagline">调 API 之前,先看一眼:现在是贵,还是便宜?</p>
+    <ul class="points">
+      <li>
+        <b>同一批请求,挪到空闲时段,价格减半</b>
+        <span>自采数据:同模型高峰 vs 空闲差 2 倍。批处理、离线任务挪到空闲时段跑,这部分账单直接砍半。</span>
+      </li>
+      <li>
+        <b>榜单不缺,缺的是闹钟</b>
+        <span>新模型发布、老模型下架、悄悄砍上下文——这些变化官方未必专门通知你。你要的是"有人替你盯着",现成的定价页没人在做这件事。</span>
+      </li>
+      <li>
+        <b>人只在降价时出现</b>
+        <span>自定义降价提醒:跌破你的心理价,邮件即达。平时你不需要记得它的存在。</span>
+      </li>
+    </ul>
+  </div>
+
+  <p class="coverage">首期仅 DeepSeek 一源(官方定价页,元/百万 tokens),智谱、MiniMax、硅基流动接入中;每周一封,5 分钟读完,不发废话。</p>
+
+  <form action="__BUTTONDOWN_FORM_URL__" method="post" target="_blank">
+    <input type="email" name="email" placeholder="你的邮箱" required aria-label="邮箱地址">
+    <button type="submit">免费订阅</button>
+    <label class="earlybird">
+      <input type="checkbox" name="metadata-earlybird" value="yes">
+      <span>愿意为付费版(历史价格曲线 + 降价/砍量提醒)付 ¥19/月,早鸟限前 20 名</span>
+    </label>
+  </form>
+
+  <footer>
+    <p>测试阶段:首期报告将于订阅达 20 人后发出。<a href="sample-report.html">先看数据样例</a>(由真实采集数据生成)。</p>
+    <p>价格数据每周从各平台公开定价页 / 公开接口采集,注明来源;不碰登录墙后的数据。</p>
+    <p>你的邮箱只用于发送本邮件列表,经第三方邮件服务(Buttondown)存储与发送,不用于其他目的,不出售、不与第三方共享;随时可一键退订,退订后从列表删除。</p>
+  </footer>
+</body>
+</html>
