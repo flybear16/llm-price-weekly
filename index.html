@@ -1,9 +1,7 @@
 <!doctype html>
-<!-- LLM API 价格周报 · 落地页 v0(单文件,无 JS,无构建工具)
-     订阅表单用 Buttondown 嵌入式表单。上线前人工做两件事:
-     1. 把 form 的 action="__BUTTONDOWN_FORM_URL__" 换成 Buttondown 后台给你的嵌入地址(步骤见 README.md);
-     2. 替换后自己提交一次,确认后台能看到订阅、且早鸟勾选写入 metadata(字段名以后台 embed 代码为准)。
-     在替换占位符之前,表单不会真正工作。 -->
+<!-- LLM API 价格周报 · 落地页(单文件,无 JS,无构建工具)
+     订阅走 Buttondown 嵌入表单(列表 east196,双确认):提交后 Buttondown 发确认邮件,用户点确认才入列表。
+     早鸟意向经 metadata-earlybird 字段写入订阅者 metadata,在 Buttondown 后台可筛。 -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -86,7 +84,7 @@
 
   <p class="coverage">首期仅 DeepSeek 一源(官方定价页,元/百万 tokens),智谱、MiniMax、硅基流动接入中;每周一封,5 分钟读完,不发废话。</p>
 
-  <form action="__BUTTONDOWN_FORM_URL__" method="post" target="_blank">
+  <form action="https://buttondown.com/api/emails/embed-subscribe/east196" method="post" target="_blank">
     <input type="email" name="email" placeholder="你的邮箱" required aria-label="邮箱地址">
     <button type="submit">免费订阅</button>
     <label class="earlybird">
